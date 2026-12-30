@@ -39,7 +39,7 @@ What building and running v0.1 taught us, and what v0.2 does about it. The IDs (
 | E4 | Rings, sensor and servo share the UNO's 5V behind a 500 mA fuse. Eyes at 27 % plus a moving servo get close to it | Servo, LEDs and motors run straight from the 5 V rail, the ESP32 is fed through a diode |
 | E5 | The motors cannot be fed through the UNO: USB is limited to 500 mA, and VIN carries almost nothing on USB power | A separate motor supply stays mandatory: battery → 5 V rail → DRV8833 |
 | E6 | The sensor showed `999` all the time at first. It read correctly later; the cause was never pinned down | Keyed connectors, and the firmware reports a missing sensor (F1) |
-| E7 | Many single wires, soldered and plugged one by one | One main board, two keyed ribbon cables (head, back), JST-XH for motors, tail and battery |
+| E7 | Many single wires, soldered and plugged one by one | One main board, two keyed ribbon cables (head, back), JST-XH at the boards for everything else, every module plugged in |
 
 ## Firmware
 

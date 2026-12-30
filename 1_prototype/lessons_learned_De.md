@@ -39,7 +39,7 @@ Was Bau und Betrieb von v0.1 gezeigt haben und was v0.2 daraus macht. Die Kürze
 | E4 | Ringe, Sensor und Servo hängen gemeinsam am 5V des UNO hinter einer 500-mA-Sicherung. Augen bei 27 % plus bewegter Servo kommen nah heran | Servo, LEDs und Motoren hängen direkt an der 5-V-Schiene, der ESP32 über eine Diode |
 | E5 | Die Motoren lassen sich nicht über den UNO versorgen: USB ist auf 500 mA begrenzt, und an VIN liegt bei USB-Betrieb fast nichts an | Eine eigene Motorversorgung bleibt Pflicht: Akku → 5-V-Schiene → DRV8833 |
 | E6 | Der Sensor zeigte anfangs immer `999`. Später stimmten die Werte, die Ursache blieb offen | Verpolsichere Stecker, und die Firmware meldet einen fehlenden Sensor (F1) |
-| E7 | Viele einzelne Adern, einzeln gelötet und gesteckt | Ein Mainboard, zwei verpolsichere Flachbandkabel (Kopf, Rücken), JST-XH für Motoren, Schwanz und Akku |
+| E7 | Viele einzelne Adern, einzeln gelötet und gesteckt | Ein Mainboard, zwei verpolsichere Flachbandkabel (Kopf, Rücken), JST-XH an den Platinen für alles andere, alle Module gesteckt |
 
 ## Firmware
 

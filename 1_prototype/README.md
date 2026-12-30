@@ -33,6 +33,7 @@ Details: [wiring.md](wiring.md).
 5. **Never drives blind.** Notices a missing sensor and being stuck (F1, F4).
 
 6. **Remote control.** From a phone over Wi-Fi, without an app. If the connection drops, the cat stops.
+7. **Comes apart again.** Everything valuable is plugged or screwed in and can be reused, nothing is glued. [What is connected how](wiring.md#taking-it-apart-again).
 
 **Not in v0.2:** Bluetooth, an app of its own, a camera or sound.
 
@@ -42,7 +43,7 @@ Details: [wiring.md](wiring.md).
 |---|---|---|
 | Microcontroller | ESP32-S3, not C3 | 23 pins are needed, a C3 has about 13 usable ones |
 | Motor driver | DRV8833 | 1.5 A per motor is enough, loses only 0.1–0.2 V. Fallback: TB6612FNG |
-| Connections | perfboard with sockets, ribbon cables, JST-XH | breadboards are too big and work loose while driving |
+| Connections | perfboard with sockets, ribbon cables, plugs | breadboards are too big and work loose while driving. All modules can be unplugged |
 | Power | 18650 shield, not 2 × AA | 2 AA only deliver 2.4–3 V |
 | Tail | links on the SG90, with a piece of filament as the spring | moves like a wave without more electronics |
 | Remote control | web page on the ESP32, only in the home network or the cat's own Wi-Fi | no app, no cloud, no extra parts |
@@ -70,29 +71,41 @@ Check what you already have:
 
 ### Cables and connectors
 
-Prices per piece without shipping, checked on 2026-12-26. Quantities include a few spares.
+Prices per piece without shipping, checked on 2026-12-26 and 2026-12-28. Quantities include a few spares.
 
 | Qty | Part | For | Shop | Price |
 |---|---|---|---|---|
 | 1 | [Ribbon cable set, 16 pins](https://www.reichelt.com/de/en/shop/product/awg28_set_1m_cable_plugs_16-pol-208108) | head cable: 1 m cable, 2 box headers, 2 ribbon connectors | Reichelt | €7.10 |
 | 1 | [Ribbon cable set, 10 pins](https://www.reichelt.com/de/en/shop/product/awg28_set_1m_cable_plugs_10-pol-208106) | back cable: same contents | Reichelt | €6.25 |
-| 3 | [JST-XH header, 2 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x2-pin_xh-185073) | main board: motors | Reichelt | €0.17 |
-| 2 | [JST-XH header, 3 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x3-pin_xh-185074) | main board: tail | Reichelt | €0.21 |
-| 2 | [JST-XH header, 4 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x4-pin_xh-185075) | main board: battery | Reichelt | €0.20 |
-| 3 | [JST-XH plug with 20 cm cable, 2 pins](https://www.berrybase.de/en/cable-with-jst-xh-2.54mm-connector-awg26-20cm) | motors | BerryBase | €0.35 |
-| 2 | [JST-XH plug with 20 cm cable, 3 pins](https://www.berrybase.de/en/cable-with-jst-xh-2.54mm-connector-awg26-20cm/number-of-pins-3-pins) | tail | BerryBase | €0.40 |
-| 2 | [JST-XH plug with 20 cm cable, 4 pins](https://www.berrybase.de/en/cable-with-jst-xh-2.54mm-connector-awg26-20cm/number-of-pins-4-pins) | battery, 2 wires each for 5 V and GND | BerryBase | €0.45 |
+| 3 | [JST-XH header, 2 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x2-pin_xh-185073) | on the boards: motors | Reichelt | €0.17 |
+| 3 | [JST-XH header, 3 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x3-pin_xh-185074) | on the boards: TTP223B, LED stick | Reichelt | €0.21 |
+| 5 | [JST-XH header, 4 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x4-pin_xh-185075) | on the boards: battery, HC-SR04, OLED, buttons | Reichelt | €0.20 |
+| 3 | [JST-XH header, 8 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x8-pin_xh-185078) | on the boards: 2 displays | Reichelt | €0.35 |
+| 3 | [JST-XH housing, 2 pins](https://www.reichelt.com/de/en/shop/product/jst_socket_housing_1x2-pin_xh-185085) | counterpart on the cable | Reichelt | €0.05 |
+| 3 | [JST-XH housing, 3 pins](https://www.reichelt.com/de/en/shop/product/jst_socket_housing_1x3-pin_xh-185086) | counterpart on the cable | Reichelt | €0.09 |
+| 5 | [JST-XH housing, 4 pins](https://www.reichelt.com/de/en/shop/product/jst_socket_housing_1x4-pin_xh-185087) | counterpart on the cable | Reichelt | €0.07 |
+| 3 | [JST-XH housing, 8 pins](https://www.reichelt.com/de/en/shop/product/jst_socket_housing_1x8-pin_xh-185090) | counterpart on the cable | Reichelt | €0.10 |
+| 60 | [JST-XH crimp contact, AWG 28–22](https://www.reichelt.com/de/en/shop/product/jst_-_crimp_contact_socket_-_xh-405981) | 42 needed, the rest to practise | Reichelt | €0.04 |
+| 1 | [Dupont crimp contact, female, pack of 100](https://www.berrybase.de/en/dupont-crimp-contact-for-cable-awg-22-28-female) | module end, 27 needed | BerryBase | €3.90 |
+| 3 | [Dupont housing, 8 pins](https://www.berrybase.de/en/dupont-housing-1x8-pin) | module end: displays | BerryBase | €0.16 |
+| 3 | [Dupont housing, 4 pins](https://www.berrybase.de/en/dupont-housing-1x4-pin) | module end: HC-SR04, OLED | BerryBase | €0.05 |
+| 2 | [Dupont housing, 3 pins](https://www.berrybase.de/en/dupont-housing-1x3-pin) | module end: TTP223B | BerryBase | €0.04 |
+| 1 | [Jumper wires, female to female, 40 × 10 cm](https://www.berrybase.de/en/40pin-jumper-dupont-cable-female-female-separable-019234a38fbc73d195bb2fec42ba2c3f) | only for the bench test | BerryBase | €1.60 |
+| 1 | [Pin header, 40 pins](https://www.berrybase.de/en/male-connector-1x-40-pin-rm-2.54-straight) | break off 3 pins: SG90 | BerryBase | €0.60 |
+| 1 | [IC socket, 14 pins](https://www.berrybase.de/en/ic-socket-14-pin-rm-2.54mm-tht) | 74AHCT125 | BerryBase | €0.96 |
 | 3 | [Female header, 40 pins](https://www.roboter-bausatz.de/p/40-pin-2.54-mm-buchsenleiste-einreihig) | cut to 2 × 22 for the ESP32 and to size for the DRV8833 | Roboter-Bausatz | €0.65 |
-| 1 | [Wire 22 AWG red, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-rot) | 5 V: switch and main board | Roboter-Bausatz | €3.45 |
+| 1 | [Wire 22 AWG red, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-rot) | 5 V: battery, switch and main board, motors | Roboter-Bausatz | €3.45 |
 | 1 | [Wire 22 AWG black, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-schwarz) | GND | Roboter-Bausatz | €3.45 |
-| 1 | [Wire 0.14 mm², 10 colours, 10 m each](https://www.reichelt.com/de/en/shop/product/insulated_stranded_copper_wire_10_m_10x_0_14_mm_multicolored-410615) | signals on the boards, displays and sensors | Reichelt | €11.50 |
+| 1 | [Wire 0.14 mm², 10 colours, 10 m each](https://www.reichelt.com/de/en/shop/product/insulated_stranded_copper_wire_10_m_10x_0_14_mm_multicolored-410615) | signals on the boards and cables to the modules | Reichelt | €11.50 |
 | 1 | [Optional: 10 ribbon connectors, 16 pins](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-16-polig-2x8p-2.54mm) | spares in case one breaks while pressing | Roboter-Bausatz | €1.09 |
 | 1 | [Optional: 10 ribbon connectors, 10 pins](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-10-polig-2x5p-2.54mm) | spares | Roboter-Bausatz | €1.47 |
 
 - **Ribbon cable:** cut it to length first (head at most 15 cm), then press the connectors on evenly in a vice. The red edge goes to wire 1.
 - **Female headers:** cutting destroys one contact, so cut through the 23rd.
 - **The battery has 4 pins on purpose:** two wires share the current, and the plug does not fit a motor header.
-- **JST-XH:** do not trust the wire colours. Check with a multimeter which wire goes to which pin before connecting the battery.
+- **Crimping tool:** it must crimp open contacts of 0.08–0.5 mm², e.g. SN-28B or SN-01BM. Tools for ferrules or cable lugs do not fit.
+- **Check every cable** with a multimeter before switching on for the first time, the battery cable first.
+- **Displays:** count the pins first. With 7 pins (no BL), use the [7-pin Dupont housing](https://www.berrybase.de/en/dupont-housing-1x7-pin) at the module. The board keeps its 8-pin plug, with the BL pin left empty.
 
 ## Measure first
 

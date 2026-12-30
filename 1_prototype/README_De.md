@@ -33,6 +33,7 @@ Details: [wiring_De.md](wiring_De.md).
 5. **Fährt nie blind.** Merkt, wenn der Sensor fehlt oder sie festhängt (F1, F4).
 
 6. **Fernsteuerbar.** Per Handy im WLAN, ohne App. Reißt die Verbindung ab, bleibt sie stehen.
+7. **Wieder zerlegbar.** Alles Wertvolle ist gesteckt oder geschraubt und lässt sich weiterverwenden, geklebt wird nichts. [Was wie verbunden ist](wiring_De.md#wieder-zerlegbar).
 
 **Nicht in v0.2:** Bluetooth, eigene App, Kamera oder Sound.
 
@@ -42,7 +43,7 @@ Details: [wiring_De.md](wiring_De.md).
 |---|---|---|
 | Mikrocontroller | ESP32-S3, kein C3 | 23 Pins werden gebraucht, ein C3 hat rund 13 nutzbare |
 | Motortreiber | DRV8833 | 1,5 A pro Motor reichen, verliert nur 0,1–0,2 V. Ersatz: TB6612FNG |
-| Verbindungen | Lochraster mit Buchsenleisten, Flachbandkabel, JST-XH | Breadboards sind zu groß und wackeln sich beim Fahren los |
+| Verbindungen | Lochraster mit Buchsenleisten, Flachbandkabel, Stecker | Breadboards sind zu groß und wackeln sich beim Fahren los. Alle Module lassen sich abziehen |
 | Strom | 18650-Shield, nicht 2 × AA | 2 AA liefern nur 2,4–3 V |
 | Schwanz | Glieder am SG90, mit einem Stück Filament als Feder | bewegt sich wie eine Welle, ohne weitere Elektronik |
 | Fernsteuerung | Webseite auf dem ESP32, nur im Heimnetz oder im eigenen WLAN der Katze | keine App, keine Cloud, keine weiteren Teile |
@@ -70,29 +71,41 @@ Schau, was du schon hast:
 
 ### Kabel und Verbinder
 
-Stückpreise ohne Versand, Stand 26.12.2026. In den Mengen ist etwas Reserve.
+Stückpreise ohne Versand, Stand 26. und 28.12.2026. In den Mengen ist etwas Reserve.
 
 | Menge | Teil | Wofür | Shop | Preis |
 |---|---|---|---|---|
 | 1 | [Flachbandkabel-Set, 16-polig](https://www.reichelt.de/de/de/shop/produkt/awg_28-set_1m_kabel_stecker_16-pol_grau-208108) | Kopfkabel: 1 m Kabel, 2 Wannenstecker, 2 Pfostenbuchsen | Reichelt | 7,10 € |
 | 1 | [Flachbandkabel-Set, 10-polig](https://www.reichelt.de/de/de/shop/produkt/awg_28-set_1m_kabel_stecker_10-pol_grau-208106) | Rückenkabel: gleicher Inhalt | Reichelt | 6,25 € |
-| 3 | [JST-XH-Stiftleiste, 2-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x2-polig_-_xh-185073) | Mainboard: Motoren | Reichelt | 0,17 € |
-| 2 | [JST-XH-Stiftleiste, 3-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x3-polig_-_xh-185074) | Mainboard: Schwanz | Reichelt | 0,21 € |
-| 2 | [JST-XH-Stiftleiste, 4-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x4-polig_-_xh-185075) | Mainboard: Akku | Reichelt | 0,20 € |
-| 3 | [JST-XH-Stecker mit 20 cm Kabel, 2-polig](https://www.berrybase.de/kabel-mit-jst-xh-2.54mm-steckverbinder-awg26-20cm) | Motoren | BerryBase | 0,35 € |
-| 2 | [JST-XH-Stecker mit 20 cm Kabel, 3-polig](https://www.berrybase.de/kabel-mit-jst-xh-2.54mm-steckverbinder-awg26-20cm/pinanzahl-3-pin) | Schwanz | BerryBase | 0,40 € |
-| 2 | [JST-XH-Stecker mit 20 cm Kabel, 4-polig](https://www.berrybase.de/kabel-mit-jst-xh-2.54mm-steckverbinder-awg26-20cm/pinanzahl-4-pin) | Akku, je 2 Adern für 5 V und GND | BerryBase | 0,45 € |
+| 3 | [JST-XH-Stiftleiste, 2-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x2-polig_-_xh-185073) | auf den Platinen: Motoren | Reichelt | 0,17 € |
+| 3 | [JST-XH-Stiftleiste, 3-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x3-polig_-_xh-185074) | auf den Platinen: TTP223B, LED-Stick | Reichelt | 0,21 € |
+| 5 | [JST-XH-Stiftleiste, 4-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x4-polig_-_xh-185075) | auf den Platinen: Akku, HC-SR04, OLED, Knöpfe | Reichelt | 0,20 € |
+| 3 | [JST-XH-Stiftleiste, 8-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x8-polig_-_xh-185078) | auf den Platinen: 2 Displays | Reichelt | 0,35 € |
+| 3 | [JST-XH-Buchsengehäuse, 2-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_buchsengehaeuse_1x2-polig_-_xh-185085) | Gegenstück am Kabel | Reichelt | 0,05 € |
+| 3 | [JST-XH-Buchsengehäuse, 3-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_buchsengehaeuse_1x3-polig_-_xh-185086) | Gegenstück am Kabel | Reichelt | 0,09 € |
+| 5 | [JST-XH-Buchsengehäuse, 4-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_buchsengehaeuse_1x4-polig_-_xh-185087) | Gegenstück am Kabel | Reichelt | 0,07 € |
+| 3 | [JST-XH-Buchsengehäuse, 8-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_buchsengehaeuse_1x8-polig_-_xh-185090) | Gegenstück am Kabel | Reichelt | 0,10 € |
+| 60 | [JST-XH-Crimpkontakt, AWG 28–22](https://www.reichelt.de/de/de/shop/produkt/jst_-_crimpkontakt_buchse_-_xh-405981) | 42 Stück nötig, Rest zum Üben | Reichelt | 0,04 € |
+| 1 | [Dupont-Crimpkontakt, Buchse, 100 Stück](https://www.berrybase.de/dupont-crimpkontakt-fuer-kabel-awg-22-28-female) | Modulseite, 27 Stück nötig | BerryBase | 3,90 € |
+| 3 | [Dupont-Gehäuse, 8-polig](https://www.berrybase.de/dupont-gehaeuse-1x8-pin) | Modulseite: Displays | BerryBase | 0,16 € |
+| 3 | [Dupont-Gehäuse, 4-polig](https://www.berrybase.de/dupont-gehaeuse-1x4-pin) | Modulseite: HC-SR04, OLED | BerryBase | 0,05 € |
+| 2 | [Dupont-Gehäuse, 3-polig](https://www.berrybase.de/dupont-gehaeuse-1x3-pin) | Modulseite: TTP223B | BerryBase | 0,04 € |
+| 1 | [Jumper-Kabel Buchse auf Buchse, 40 × 10 cm](https://www.berrybase.de/40pin-jumper-dupont-kabel-female-female-trennbar) | nur für den Tischtest | BerryBase | 1,60 € |
+| 1 | [Stiftleiste, 40-polig](https://www.berrybase.de/stiftleiste-1x-40-polig-rm-2-54-gerade) | 3 Pins abbrechen: SG90 | BerryBase | 0,60 € |
+| 1 | [IC-Sockel, 14-polig](https://www.berrybase.de/ic-sockel-14-polig-rm-2-54mm-tht) | 74AHCT125 | BerryBase | 0,96 € |
 | 3 | [Buchsenleiste, 40-polig](https://www.roboter-bausatz.de/p/40-pin-2.54-mm-buchsenleiste-einreihig) | zuschneiden: 2 × 22 für den ESP32, passend für den DRV8833 | Roboter-Bausatz | 0,65 € |
-| 1 | [Litze 22 AWG rot, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-rot) | 5 V: Schalter und Mainboard | Roboter-Bausatz | 3,45 € |
+| 1 | [Litze 22 AWG rot, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-rot) | 5 V: Akku, Schalter und Mainboard, Motoren | Roboter-Bausatz | 3,45 € |
 | 1 | [Litze 22 AWG schwarz, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-schwarz) | GND | Roboter-Bausatz | 3,45 € |
-| 1 | [Litze 0,14 mm², 10 Farben zu je 10 m](https://www.reichelt.de/de/de/shop/produkt/kupferlitze_isoliert_10_m_10x_0_14_mm_mehrfarbig-410615) | Signale auf den Platinen, Displays und Sensoren | Reichelt | 11,50 € |
+| 1 | [Litze 0,14 mm², 10 Farben zu je 10 m](https://www.reichelt.de/de/de/shop/produkt/kupferlitze_isoliert_10_m_10x_0_14_mm_mehrfarbig-410615) | Signale auf den Platinen und Kabel zu den Modulen | Reichelt | 11,50 € |
 | 1 | [Optional: 10 Pfostenbuchsen, 16-polig](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-16-polig-2x8p-2.54mm) | Reserve, falls beim Pressen eine bricht | Roboter-Bausatz | 1,09 € |
 | 1 | [Optional: 10 Pfostenbuchsen, 10-polig](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-10-polig-2x5p-2.54mm) | Reserve | Roboter-Bausatz | 1,47 € |
 
 - **Flachbandkabel:** erst auf Länge schneiden (Kopf höchstens 15 cm), dann die Pfostenbuchsen im Schraubstock gleichmäßig aufpressen. Die rote Kante kommt an Ader 1.
 - **Buchsenleisten:** Beim Schneiden geht ein Kontakt verloren, also durch den 23. schneiden.
 - **Der Akku ist absichtlich 4-polig:** Zwei Adern teilen sich den Strom, und der Stecker passt nicht in einen Motoranschluss.
-- **JST-XH:** Verlass dich nicht auf die Aderfarben. Miss mit dem Multimeter nach, welche Ader an welchem Pin liegt, bevor du den Akku anschließt.
+- **Crimpzange:** Sie muss offene Kontakte mit 0,08–0,5 mm² crimpen können, z. B. SN-28B oder SN-01BM. Zangen für Aderendhülsen oder Kabelschuhe passen nicht.
+- **Jedes Kabel** vor dem ersten Einschalten mit dem Multimeter durchmessen, zuerst das zum Akku.
+- **Displays:** Zähl vorher die Pins. Bei 7 Pins (ohne BL) nimm am Modul das [7-polige Dupont-Gehäuse](https://www.berrybase.de/dupont-gehaeuse-1x7-pin). An der Platine bleibt der 8-polige Stecker, der BL-Pin bleibt dort frei.
 
 ## Zuerst messen
 

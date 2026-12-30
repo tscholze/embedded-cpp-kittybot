@@ -136,7 +136,11 @@ function board(w, d, x, z, col, perf) {
   }, {k: 12});
   for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) cyl(1.5, .5, SILVER, x + a * (w / 2 - 3), T0 - .3, z + b * (d / 2 - 3));
 }
-function strip(part, names, x, z, dx, dz, top = T0) {          // row of solder pins
+const XH = ['hTouch', 'hR', 'hL', 'hSon', 'bOled', 'bLed', 'bBtn'], DUPONT = ['eR', 'eL', 'touch', 'son', 'oled'];   // white plugs at the boards, black ones at the modules, the others are soldered
+function strip(part, names, x, z, dx, dz, top = T0) {          // row of pins, with the plug of the cable if there is one
+  const m = (names.length - 1) / 2 * 2.54;
+  if (DUPONT.includes(part)) { const l = names.length * 2.54; box(dx ? l : 2.5, 5.5, dz ? l : 2.5, DARK, x + dx * m, top + .4, z + dz * m, .3); }
+  if (XH.includes(part)) { const l = names.length * 2.5 + 2.4; box(5.8, 7, l, mat('#f3f1ea'), x, top, z + m, .6); box(3.4, 1, l - 2, mat('#d9d5c8'), x - .4, top + 6.6, z + m, .3); }
   names.forEach((n, i) => {
     const a = x + dx * 2.54 * i, b = z + dz * 2.54 * i;
     cyl(.95, .35, GOLD, a, top, b); cyl(.36, 2.6, GOLD, a, top, b);
@@ -183,9 +187,9 @@ function ribbon(rows, a, b, xa, za, xb, zb) {
     tube([V(xa, y, za + o), V(xa + 7, y, za + o), V(xa + 15, y + 1.5, za + o), V(m, y + 3, (za + zb) / 2 + o), V(xb - 15, y + 1.5, zb + o), V(xb - 7, y, zb + o), V(xb, y, zb + o)], .62, net);
   });
 }
-function jst(part, names, x, z) {                             // white plug at the left edge of the main board
+function jst(part, names, x, z, body = mat('#f3f1ea'), lid = mat('#d9d5c8')) {   // plug at the left edge of the main board, white = JST-XH
   const L = names.length * 2.5 + 2.6;
-  box(7, 7, L, mat('#f3f1ea'), x, T0, z, .6); box(4, 1, L - 2, mat('#d9d5c8'), x - .5, T0 + 6.6, z, .3);
+  box(7, 7, L, body, x, T0, z, .6); box(4, 1, L - 2, lid, x - .5, T0 + 6.6, z, .3);
   names.forEach((n, i) => { const c = z + (i - (names.length - 1) / 2) * 2.5; port(`${part}.${n}`, x + 3, T0 + 1.1, c); port(`${part}>${n}`, x - 3.4, T0 + 3.6, c); });
 }
 
@@ -231,7 +235,7 @@ const EX = -2, J1x = EX - 12.7, J3x = EX + 12.7, ez = i => (i - 10.5) * 2.54;
   for (const [X, J] of [[dx - 7, left], [dx + 7, right]]) { box(2.4, 2.5, 15.2, BLACK, X, T0, dz, .2); J.forEach((n, i) => { const c = ez(3 + i); cyl(.9, .15, GOLD, X, top, c); cyl(.36, 1.2, GOLD, X, top, c); port('drv.' + n, X, T0 + 1, c); }); }
   decal(17.5, 20, dx, top + .03, dz, (g, w, h) => { left.forEach((n, i) => txt(g, n, 3.2, ez(3 + i) - dz + h / 2, 1.35, '#fff', 'left')); right.forEach((n, i) => txt(g, n, w - 3.2, ez(3 + i) - dz + h / 2, 1.35, '#fff', 'right')); txt(g, 'DRV8833', w / 2, 1.6, 2); }, {k: 40});
   // plugs
-  jst('jbat', ['V5', 'GND'], -48.5, -29); jst('jml', ['1', '2'], -48.5, -17.8); jst('jmr', ['1', '2'], -48.5, -8); jst('jtail', ['SIG', 'V5', 'GND'], -48.5, 28);
+  jst('jbat', ['V5b', 'V5', 'GND', 'GNDb'], -48.5, -29); jst('jml', ['1', '2'], -48.5, -17.8); jst('jmr', ['1', '2'], -48.5, -8); jst('jtail', ['SIG', 'V5', 'GND'], -48.5, 28, DARK, BLACK);
   idc('mh', 16, 40, -14.605); idc('mb', 10, 40, 18.415);
   // capacitor
   cyl(5, 1, BLACK, -34, T0, -29.5); cyl(5, 17, mat('#27408b', {roughness: .35}), -34, T0 + 1, -29.5); cyl(4.6, .3, SILVER, -34, T0 + 18, -29.5);
@@ -262,6 +266,7 @@ const EX = -2, J1x = EX - 12.7, J3x = EX + 12.7, ez = i => (i - 10.5) * 2.54;
   trace('ML1', 'drv.OUT1', -42, 'jml.1'); trace('ML2', 'drv.OUT2', -43, 'jml.2'); trace('MR1', 'drv.OUT3', -42.4, 'jmr.1'); trace('MR2', 'drv.OUT4', -43.4, 'jmr.2');
   trace('TAIL', 'esp.' + PIN.PIN_TAIL, -16.3, 'jtail.SIG');
   const w = {r: .5};
+  trace('V5', 'jbat.V5b', -44, 'jbat.V5', w); trace('GND', 'jbat.GNDb', -44, 'jbat.GND', w);   // two wires each share the current
   trace('V5', 'jbat.V5', -40.5, 'cap.plus', w); trace('V5', 'cap.plus', -40.5, 'drv.VM', w); trace('V5', 'drv.VM', -40.5, 'ic.14', w);
   trace('V5', 'ic.14', -42.5, 'jtail.V5', w); trace('V5', 'jtail.V5', -29, 'dio.in', w); trace('V5', 'dio.out', J1x, 'esp.5V', w);
   trace('GND', 'jbat.GND', -31.5, 'cap.minus', w); trace('GND', 'cap.minus', -21, 'drv.GND', {...w, jb: 1.27}); trace('GND', 'drv.GND', -21, 'ic.7', {...w, ja: 1.27});
@@ -291,8 +296,8 @@ motor('ml', -166, -22); motor('mr', -166, 48);
 }
 const R = V(1, 0, 0), L = V(-1, 0, 0), F = V(0, 0, 1), B = V(0, 0, -1);
 cable('V5', 'bat.V5', 'sw.in', V(.5, 0, 1.4), L, [], 1.05);
-cable('V5', 'sw.out', 'jbat>V5', R, L, [], 1.05);
-cable('GND', 'bat.GND', 'jbat>GND', R, L, [V(-78, 1.6, -84), V(-60, 1.6, -76), V(-56, 1.6, -50), V(-62, 2, -36)], 1.05);
+for (const n of ['V5', 'V5b']) cable('V5', 'sw.out', 'jbat>' + n, R, L, [], .85);
+['GND', 'GNDb'].forEach((n, i) => cable('GND', 'bat.GND', 'jbat>' + n, R, L, [V(-78 + i, 1.6, -84 - i * 1.9), V(-60 - i * 1.9, 1.6, -76 + i), V(-56 - i * 1.9, 1.6, -50), V(-62 - i * 1.9, 2, -36)], .85));
 [['ml', 'jml', 'ML'], ['mr', 'jmr', 'MR']].forEach(([m, j, n], k) => ['1', '2'].forEach((i, q) => { const o = q * 2.4; cable(n + i, `${m}.${i}`, `${j}>${i}`, R, L, k ? [V(-92 + o, 1.2, 26 + o), V(-78 + o, 1.2, 4 + o)] : [V(-88, 1.2, -20 + o)], .95); }));
 [['GND', 2], ['V5', 1], ['SIG', 0]].forEach(([n, i]) => cable(n === 'SIG' ? 'TAIL' : n, 'tail.' + n, 'jtail>' + n, R, L, [V(-48 + i * 1.8, 1.1, 78 + i * 1.8), V(-50 + i * 1.8, 1.1, 58), V(-66 + i * -1.8, 1.1, 42 + i * 1.8)], .85));
 

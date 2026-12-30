@@ -9,11 +9,44 @@
 
 Die Pins stehen in [`config.h`](firmware/kittybot/config.h). Das Bild wird daraus erzeugt: `python3 tools/art/wiring.py`.
 
+## Wieder zerlegbar
+
+Nichts Wertvolles ist fest verdrahtet. Auf den drei Lochrasterplatinen sitzen nur Buchsen, Stecker und Kleinteile für ein paar Cent. Geklebt wird nichts.
+
+| Teil | Verbindung | Ausbauen |
+|---|---|---|
+| ESP32, DRV8833 | in Buchsenleisten auf dem Mainboard | herausziehen |
+| 74AHCT125 | in einem 14-poligen IC-Sockel | herausziehen |
+| Kopfplatine, Rückenplatine | Flachbandkabel, an beiden Enden gesteckt | abziehen |
+| Displays, HC-SR04, TTP223B, OLED | eigenes Kabel: JST-XH an der Platine, Dupont-Buchse am Modul | abziehen |
+| SG90 | eigener Stecker, nicht abgeschnitten, auf einer 3-poligen Stiftleiste | abziehen |
+| Motoren | JST-XH am Mainboard, je 2 Lötstellen am Motor | abziehen, bei Bedarf ablöten |
+| Akku-Shield, Hauptschalter | JST-XH am Mainboard, an Shield und Schalter gelötet | abziehen, bei Bedarf ablöten |
+| LED-Stick, Knöpfe | JST-XH an der Rückenplatine, am Teil gelötet | abziehen, bei Bedarf ablöten |
+
+### Kabel zu den Modulen crimpen
+
+Die Module bleiben unverändert, ihre Stiftleisten passen in Dupont-Buchsen. An der Platine sitzt JST-XH: Der Stecker hält fest und passt nur in einer Richtung.
+
+1. Litze 0,14 mm² auf Länge schneiden und etwa 2 mm abisolieren.
+2. Kontakt crimpen: Die vorderen Laschen greifen das blanke Kupfer, die hinteren die Isolierung. Zieh kurz daran, er muss halten.
+3. Alle Adern eines Moduls in ein gemeinsames Gehäuse stecken, bis sie einrasten.
+4. **Am Modul zählt der Aufdruck, nicht die Position.** Die Reihenfolge der Pins ist je nach Hersteller verschieden, beim OLED sind oft VCC und GND vertauscht.
+5. Mit dem Multimeter durchmessen, Pin 1 am Modul markieren und das Kabel mit einem Kabelbinder sichern. Die Dupont-Seite rastet nicht ein.
+
+**OLED und Knöpfe haben beide einen 4-poligen Stecker.** Beschrifte die Stecker auf der Rückenplatine. Auch HC-SR04 und Akku haben 4 Pole: Der Akkustecker gehört nur ans Mainboard.
+
+**JST-XH hat 2,5 mm Raster, die Lochrasterplatine 2,54 mm.** Bis 8 Pins passt das trotzdem, setz die Stiftleiste gerade ein.
+
+Für den Tischtest reichen einfache Jumper-Kabel.
+
+**Der SG90-Stecker hat keinen Verpolschutz.** Braun ist GND, Rot ist 5 V, Orange ist das Signal. Markier die braune Seite auf der Platine.
+
 ## Stromversorgung
 
 | Von | Nach | Hinweis |
 |---|---|---|
-| Akku-Shield **5V**-Stift | **Hauptschalter** (≥ 3 A) → 5-V-Schiene | nicht USB-A. Stecker: JST-XH 4-polig, 2 Pins für 5 V und 2 für GND |
+| Akku-Shield **5V**-Stift | **Hauptschalter** (≥ 3 A) → 5-V-Schiene | nicht USB-A. Stecker am Mainboard: JST-XH 4-polig, 2 Pins für 5 V und 2 für GND |
 | Akku-Shield **GND**-Stift | GND des Mainboards | |
 | 5-V-Schiene | 1000 µF gegen GND | puffert das Anfahren der Motoren. Auf die Polung achten |
 | 5-V-Schiene | DRV8833 **VM**, SG90, 74AHCT125, Kopf- und Rückenkabel | |

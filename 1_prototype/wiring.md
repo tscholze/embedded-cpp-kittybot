@@ -9,11 +9,44 @@
 
 The pins are set in [`config.h`](firmware/kittybot/config.h). The diagram is generated from it: `python3 tools/art/wiring.py`.
 
+## Taking it apart again
+
+Nothing valuable is wired in for good. The three perfboards hold only sockets, plugs and parts worth a few cents. No glue.
+
+| Part | Connection | To remove it |
+|---|---|---|
+| ESP32, DRV8833 | in female headers on the main board | pull out |
+| 74AHCT125 | in a 14-pin IC socket | pull out |
+| Head board, back board | ribbon cable, plugged at both ends | unplug |
+| Displays, HC-SR04, TTP223B, OLED | own cable: JST-XH at the board, Dupont socket at the module | unplug |
+| SG90 | its own plug, uncut, on a 3-pin header | unplug |
+| Motors | JST-XH on the main board, 2 solder joints on each motor | unplug, unsolder if needed |
+| Battery shield, main switch | JST-XH on the main board, soldered to the shield and switch | unplug, unsolder if needed |
+| LED stick, buttons | JST-XH on the back board, soldered to the part | unplug, unsolder if needed |
+
+### Crimping the cables to the modules
+
+The modules stay as they are, their pin headers fit into Dupont sockets. The board has JST-XH: the plug holds tight and fits only one way round.
+
+1. Cut 0.14 mm² wire to length and strip about 2 mm.
+2. Crimp the contact: the front tabs grip the bare copper, the rear tabs grip the insulation. Give it a short pull, it must hold.
+3. Push all wires of one module into one shared housing until they click.
+4. **At the module, go by the printed labels, not the position.** The pin order differs between manufacturers; on the OLED, VCC and GND are often swapped.
+5. Check with a multimeter, mark pin 1 at the module and secure the cable with a cable tie. The Dupont end does not lock.
+
+**OLED and buttons both have a 4-pin plug.** Label the plugs on the back board. The HC-SR04 and the battery use the same size too: the battery plug only goes to the main board.
+
+**JST-XH has a 2.5 mm pitch, perfboard 2.54 mm.** Up to 8 pins it still fits, just insert the header straight.
+
+Simple jumper wires are enough for the bench test.
+
+**The SG90 plug has no key.** Brown is GND, red is 5 V, orange is the signal. Mark the brown side on the board.
+
 ## Power
 
 | From | To | Note |
 |---|---|---|
-| Battery shield **5V** pin | **main switch** (≥ 3 A) → 5 V rail | not USB-A. Plug: JST-XH with 4 pins, 2 for 5 V and 2 for GND |
+| Battery shield **5V** pin | **main switch** (≥ 3 A) → 5 V rail | not USB-A. Plug on the main board: JST-XH with 4 pins, 2 for 5 V and 2 for GND |
 | Battery shield **GND** pin | GND of the main board | |
 | 5 V rail | 1000 µF to GND | cushions the motors starting. Mind the polarity |
 | 5 V rail | DRV8833 **VM**, SG90, 74AHCT125, head and back cable | |

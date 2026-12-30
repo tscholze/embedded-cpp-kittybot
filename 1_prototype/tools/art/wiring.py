@@ -136,7 +136,7 @@ def draw(de):
         text(224, y + 13, 'OUT1/2' if i == 0 else 'OUT3/4', GRY, 11)
     # Tail
     box(24, 590, 190, 70, '#dbe7fb', '#3d7edb', T('SG90 tail', 'SG90 Schwanz'),
-        ('JST-XH 3', T('red → 5V, brown → GND', 'rot → 5V, braun → GND')))
+        (T('its own plug', 'eigener Stecker'), T('red → 5V, brown → GND', 'rot → 5V, braun → GND')))
     wire([(214, 604), (430, 604)], SIG, 2)
     text(438, 608, str(pin('PIN_TAIL')), SIG, 12, bold=True)
     text(224, 599, T('signal', 'Signal'), GRY, 11)
