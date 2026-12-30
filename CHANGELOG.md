@@ -6,17 +6,17 @@ KittyBot is a prototype. Every version may change parts, wiring and firmware wit
 
 ## 0.2 – Prototype 1 (in preparation)
 
-In [`1_prototype/`](1_prototype/README.md). Nothing to build yet.
+In [`1_prototype_esp32/`](1_prototype_esp32/README.md). Nothing to build yet.
 
-- **Cyber cat:** white armour, round displays as eyes, glowing spine, segmented tail. [Plan](1_prototype/README.md) and [lessons learned](1_prototype/lessons_learned.md) from v0.1.
-- **Electronics:** ESP32-S3 instead of the UNO, DRV8833 instead of the L293D, 2× GC9A01, OLED, 3 buttons, touch sensor, LED stick. One main board and two ribbon cables, all modules can be unplugged again. [Wiring](1_prototype/wiring.md).
+- **Cyber cat:** white armour, round displays as eyes, glowing spine, segmented tail. [Plan](1_prototype_esp32/README.md) and [lessons learned](1_prototype_esp32/lessons_learned.md) from v0.1.
+- **Electronics:** ESP32-S3 instead of the UNO, DRV8833 instead of the L293D, 2× GC9A01, OLED, 3 buttons, touch sensor, LED stick. One main board and two ribbon cables, all modules can be unplugged again. [Wiring](1_prototype_esp32/wiring.md).
 - **Firmware `0.2-dev`:** ported to the ESP32-S3, with new eyes, lights, status display, buttons and petting. Refuses to drive without a sensor and notices when it is stuck. Compiles, not tested on hardware yet.
-- **Remote control:** web page on the ESP32 for driving, stopping, temper and eyes, in the home network or the cat's own Wi-Fi. [Guide](1_prototype/firmware/README.md#remote-control-over-wi-fi). Simulated on a computer, not tested on hardware yet.
+- **Remote control:** web page on the ESP32 for driving, stopping, temper and eyes, in the home network or the cat's own Wi-Fi. [Guide](1_prototype_esp32/firmware/README.md#remote-control-over-wi-fi). Simulated on a computer, not tested on hardware yet.
 - **Tools:** the scripts for print plates, pictures, drawings and banners are now in the repo.
 
 ## 0.1 – Prototype 0 (2026-12-09)
 
-The first complete prototype, in [`0_prototype/`](0_prototype/).
+The first complete prototype, in [`0_prototype_arduino/`](0_prototype_arduino/).
 
 - **CAD:** parametric SolidCraft design with all printed parts. Every part fits on the Bambu Lab A1 mini (165 × 165 mm) and prints without supports. The modular M3 grid has 10 mm spacing.
 - **Print:** Bambu Studio project with 8 plates sorted by colour, about 9.4 h and 306 g PLA. Fit test strip.

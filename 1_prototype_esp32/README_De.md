@@ -3,7 +3,7 @@
 🇬🇧 [English version](README.md)
 
 > [!NOTE]
-> **In Entwicklung.** Hier ist noch nichts druck- oder baufertig. Eine Katze, die du heute bauen kannst, findest du bei [Prototyp 0 (v0.1)](../0_prototype/README_De.md).
+> **In Entwicklung.** Hier ist noch nichts druck- oder baufertig. Eine Katze, die du heute bauen kannst, findest du bei [Prototyp 0 (v0.1)](../0_prototype_arduino/README_De.md).
 
 v0.2 wird eine **Cyber-Katze**: weiße Panzerung, ein dunkles Visier mit zwei runden Displays als Augen, ein leuchtendes Rückgrat und ein Gliederschwanz. Sie streunt, weicht aus, blinzelt, wedelt und schläft wie bisher, und jetzt mag sie es auch, gestreichelt zu werden. Sie bleibt modular, lässt sich aber **viel leichter verschrauben**. Was wir aus v0.1 gelernt haben, steht in [lessons_learned_De.md](lessons_learned_De.md).
 

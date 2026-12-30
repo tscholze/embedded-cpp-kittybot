@@ -6,12 +6,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 KittyBot: a 3D-printed robot cat (v0.1: Arduino UNO + L293D shield, NeoPixel-ring eyes; v0.2: ESP32-S3 + DRV8833, two round GC9A01 displays as eyes; both: HC-SR04 "snout", SG90 tail servo). The repo holds CAD, print files, build docs and firmware. Every prototype has its **own folder** and is not expected to stay compatible with the others:
 
-- `0_prototype/`: v0.1, **released and frozen**. Only fix mistakes there; never move the `v0.1` tag.
-- `1_prototype/`: v0.2, **in development**. New work goes here. Read `README.md` (goals, decisions, measuring list, roadmap) and `lessons_learned.md` first. STLs, plates, pictures and guides are only made once the CAD is finished.
+- `0_prototype_arduino/`: v0.1, **released and frozen**. Only fix mistakes there; never move the `v0.1` tag.
+- `1_prototype_esp32/`: v0.2, **in development**. New work goes here. Read `README.md` (goals, decisions, measuring list, roadmap) and `lessons_learned.md` first. STLs, plates, pictures and guides are only made once the CAD is finished.
 
 ## Firmware: build & upload
 
-v0.2 is in `1_prototype/firmware/kittybot/` (run commands from `1_prototype/firmware/`). The board options (N16R8: 16 MB flash, OPI PSRAM) are in `kittybot/sketch.yaml`, so no `--fqbn` is needed. Core `esp32:esp32` **3.3.13** (not 4.x: much larger, and LovyanGFX support for it is very new), libraries **LovyanGFX** and Adafruit NeoPixel.
+v0.2 is in `1_prototype_esp32/firmware/kittybot/` (run commands from `1_prototype_esp32/firmware/`). The board options (N16R8: 16 MB flash, OPI PSRAM) are in `kittybot/sketch.yaml`, so no `--fqbn` is needed. Core `esp32:esp32` **3.3.13** (not 4.x: much larger, and LovyanGFX support for it is very new), libraries **LovyanGFX** and Adafruit NeoPixel.
 
 ```bash
 arduino-cli compile kittybot
@@ -19,7 +19,7 @@ arduino-cli compile --upload -p /dev/cu.usbserial-XXXX kittybot   # plain "uploa
 arduino-cli monitor -p /dev/cu.usbserial-XXXX -c baudrate=115200
 ```
 
-v0.1 is in `0_prototype/firmware/`: `--fqbn arduino:avr:uno`, Adafruit Motor Shield library **v1** (`AFMotor.h`), Adafruit NeoPixel, Servo.
+v0.1 is in `0_prototype_arduino/firmware/`: `--fqbn arduino:avr:uno`, Adafruit Motor Shield library **v1** (`AFMotor.h`), Adafruit NeoPixel, Servo.
 
 There are no automated tests. "Testing" is compiling (**English and German**: `--build-property "compiler.cpp.extra_flags=-DKITTYBOT_LANG_DE=1"`), plus the on-device test commands in the serial console (`h` lists them). Compiling is the only check available without hardware. The firmware README states flash and RAM use; update the numbers when they change noticeably.
 
@@ -36,7 +36,7 @@ There are no automated tests. "Testing" is compiling (**English and German**: `-
 - PWM: LEDC channels 2n and 2n+1 share a timer, so different frequencies need different pairs (motors 0–3, servo 4, backlight 6). The tail servo is **detached at rest** so it does not rattle.
 - GPIO 0, 3, 45, 46 (boot), 19, 20 (USB), 26–37 (flash/PSRAM) and 43, 44 (serial) are off limits.
 
-For v0.1 (UNO: Timer 0/1 limits, eyes only redraw on change) see the comments in `0_prototype/firmware/kittybot/`.
+For v0.1 (UNO: Timer 0/1 limits, eyes only redraw on change) see the comments in `0_prototype_arduino/firmware/kittybot/`.
 
 ## Language conventions
 
@@ -47,9 +47,9 @@ For v0.1 (UNO: Timer 0/1 limits, eyes only redraw on change) see the comments in
 
 ## Non-code assets
 
-`*.sc` (SolidCraft CAD, the parametric source of truth), `*.step`, `*.stl`, `*.3mf` and `*.png` are binary (see `.gitattributes`); don't try to edit or diff them. The SolidCraft model uses German feature/body names. Pin assignments are documented in each prototype's `wiring.md` / `wiring_De.md`, which must match its `config.h`. The v0.2 diagrams are generated from `config.h` with `python3 1_prototype/tools/art/wiring.py`.
+`*.sc` (SolidCraft CAD, the parametric source of truth), `*.step`, `*.stl`, `*.3mf` and `*.png` are binary (see `.gitattributes`); don't try to edit or diff them. The SolidCraft model uses German feature/body names. Pin assignments are documented in each prototype's `wiring.md` / `wiring_De.md`, which must match its `config.h`. The v0.2 diagrams are generated from `config.h` with `python3 1_prototype_esp32/tools/art/wiring.py`.
 
-`1_prototype/tools/` holds the scripts that generate the 3MF, build-guide pictures, drawings and banners (see its README). Keep generator scripts there, not in temporary folders.
+`1_prototype_esp32/tools/` holds the scripts that generate the 3MF, build-guide pictures, drawings and banners (see its README). Keep generator scripts there, not in temporary folders.
 
 ## Licensing
 
