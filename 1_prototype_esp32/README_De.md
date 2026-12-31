@@ -64,48 +64,66 @@ Details: [wiring_De.md](wiring_De.md).
 Schau, was du schon hast:
 
 - [ ] Lochrasterplatine 7 × 9 cm, dazu 2 kleine (5 × 7 und 4 × 6 cm), z. B. dieses [7er-Set](https://www.roboter-bausatz.de/p/7x-doppelseitige-lochrasterplatinen)
-- [ ] Kabel und Verbinder: siehe Tabelle unten
-- [ ] 74AHCT125, Schottky-Diode ≥ 1 A, 1000 µF / 10 V
-- [ ] Widerstände: 330 Ω, 1 kΩ, 2 kΩ (optional 2 × 100 kΩ)
+- [ ] JST-XH-Teile: siehe unten
+- [ ] Stecker, Kabel und Kleinteile: siehe Tabelle unten
+- [ ] 74AHCT125 und Schottky-Diode ≥ 1 A (z. B. 1N5819): [aus einem anderen Shop](#nicht-bei-roboter-bausatz)
 - [ ] Wippschalter ≥ 3 A, 3 Taster
 
-### Kabel und Verbinder
+### Stecker, Kabel und Kleinteile
 
-Stückpreise ohne Versand, Stand 26. und 28.12.2026. In den Mengen ist etwas Reserve.
+Alles von Roboter-Bausatz, zusammen 38,64 €. Einzelpreise ohne Versand, Stand 31.12.2026.
 
-| Menge | Teil | Wofür | Shop | Preis |
-|---|---|---|---|---|
-| 1 | [Flachbandkabel-Set, 16-polig](https://www.reichelt.de/de/de/shop/produkt/awg_28-set_1m_kabel_stecker_16-pol_grau-208108) | Kopfkabel: 1 m Kabel, 2 Wannenstecker, 2 Pfostenbuchsen | Reichelt | 7,10 € |
-| 1 | [Flachbandkabel-Set, 10-polig](https://www.reichelt.de/de/de/shop/produkt/awg_28-set_1m_kabel_stecker_10-pol_grau-208106) | Rückenkabel: gleicher Inhalt | Reichelt | 6,25 € |
-| 3 | [JST-XH-Stiftleiste, 2-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x2-polig_-_xh-185073) | auf den Platinen: Motoren | Reichelt | 0,17 € |
-| 3 | [JST-XH-Stiftleiste, 3-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x3-polig_-_xh-185074) | auf den Platinen: TTP223B, LED-Stick | Reichelt | 0,21 € |
-| 5 | [JST-XH-Stiftleiste, 4-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x4-polig_-_xh-185075) | auf den Platinen: Akku, HC-SR04, OLED, Knöpfe | Reichelt | 0,20 € |
-| 3 | [JST-XH-Stiftleiste, 8-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x8-polig_-_xh-185078) | auf den Platinen: 2 Displays | Reichelt | 0,35 € |
-| 3 | [JST-XH-Buchsengehäuse, 2-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_buchsengehaeuse_1x2-polig_-_xh-185085) | Gegenstück am Kabel | Reichelt | 0,05 € |
-| 3 | [JST-XH-Buchsengehäuse, 3-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_buchsengehaeuse_1x3-polig_-_xh-185086) | Gegenstück am Kabel | Reichelt | 0,09 € |
-| 5 | [JST-XH-Buchsengehäuse, 4-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_buchsengehaeuse_1x4-polig_-_xh-185087) | Gegenstück am Kabel | Reichelt | 0,07 € |
-| 3 | [JST-XH-Buchsengehäuse, 8-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_buchsengehaeuse_1x8-polig_-_xh-185090) | Gegenstück am Kabel | Reichelt | 0,10 € |
-| 60 | [JST-XH-Crimpkontakt, AWG 28–22](https://www.reichelt.de/de/de/shop/produkt/jst_-_crimpkontakt_buchse_-_xh-405981) | 42 Stück nötig, Rest zum Üben | Reichelt | 0,04 € |
-| 1 | [Dupont-Crimpkontakt, Buchse, 100 Stück](https://www.berrybase.de/dupont-crimpkontakt-fuer-kabel-awg-22-28-female) | Modulseite, 27 Stück nötig | BerryBase | 3,90 € |
-| 3 | [Dupont-Gehäuse, 8-polig](https://www.berrybase.de/dupont-gehaeuse-1x8-pin) | Modulseite: Displays | BerryBase | 0,16 € |
-| 3 | [Dupont-Gehäuse, 4-polig](https://www.berrybase.de/dupont-gehaeuse-1x4-pin) | Modulseite: HC-SR04, OLED | BerryBase | 0,05 € |
-| 2 | [Dupont-Gehäuse, 3-polig](https://www.berrybase.de/dupont-gehaeuse-1x3-pin) | Modulseite: TTP223B | BerryBase | 0,04 € |
-| 1 | [Jumper-Kabel Buchse auf Buchse, 40 × 10 cm](https://www.berrybase.de/40pin-jumper-dupont-kabel-female-female-trennbar) | nur für den Tischtest | BerryBase | 1,60 € |
-| 1 | [Stiftleiste, 40-polig](https://www.berrybase.de/stiftleiste-1x-40-polig-rm-2-54-gerade) | 3 Pins abbrechen: SG90 | BerryBase | 0,60 € |
-| 1 | [IC-Sockel, 14-polig](https://www.berrybase.de/ic-sockel-14-polig-rm-2-54mm-tht) | 74AHCT125 | BerryBase | 0,96 € |
-| 3 | [Buchsenleiste, 40-polig](https://www.roboter-bausatz.de/p/40-pin-2.54-mm-buchsenleiste-einreihig) | zuschneiden: 2 × 22 für den ESP32, passend für den DRV8833 | Roboter-Bausatz | 0,65 € |
-| 1 | [Litze 22 AWG rot, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-rot) | 5 V: Akku, Schalter und Mainboard, Motoren | Roboter-Bausatz | 3,45 € |
-| 1 | [Litze 22 AWG schwarz, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-schwarz) | GND | Roboter-Bausatz | 3,45 € |
-| 1 | [Litze 0,14 mm², 10 Farben zu je 10 m](https://www.reichelt.de/de/de/shop/produkt/kupferlitze_isoliert_10_m_10x_0_14_mm_mehrfarbig-410615) | Signale auf den Platinen und Kabel zu den Modulen | Reichelt | 11,50 € |
-| 1 | [Optional: 10 Pfostenbuchsen, 16-polig](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-16-polig-2x8p-2.54mm) | Reserve, falls beim Pressen eine bricht | Roboter-Bausatz | 1,09 € |
-| 1 | [Optional: 10 Pfostenbuchsen, 10-polig](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-10-polig-2x5p-2.54mm) | Reserve | Roboter-Bausatz | 1,47 € |
+| Menge | Teil | Wofür | Preis |
+|---|---|---|---|
+| 1 | [Flachbandkabel, 16-polig, 1 m](https://www.roboter-bausatz.de/p/1-meter-flachbandkabel-16-polig-1-27mm-grau) | Kopfkabel | 1,21 € |
+| 1 | [Flachbandkabel, 10-polig, 1 m](https://www.roboter-bausatz.de/p/1-meter-flachbandkabel-10-polig-1-27mm-grau) | Rückenkabel | 0,85 € |
+| 1 | [10 Pfostenbuchsen, 16-polig](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-16-polig-2x8p-2.54mm) | Kopfkabel, 2 nötig | 1,09 € |
+| 1 | [10 Pfostenbuchsen, 10-polig](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-10-polig-2x5p-2.54mm) | Rückenkabel, 2 nötig | 1,25 € |
+| 2 | [Stiftleiste, 40-polig](https://www.roboter-bausatz.de/p/40-pin-2-54-mm-stiftleiste-einreihig) | Gegenstück der Flachbandkabel: 4 × 8 und 4 × 5 Pins. Dazu 3 Pins für den SG90 | 0,45 € |
+| 3 | [Buchsenleiste, 40-polig](https://www.roboter-bausatz.de/p/40-pin-2.54-mm-buchsenleiste-einreihig) | zuschneiden: 2 × 22 für den ESP32, passend für den DRV8833 | 0,65 € |
+| 1 | [Leiste mit Rundkopf-Sockeln, 40-polig](https://www.roboter-bausatz.de/p/40-pin-2-54-mm-stiftleiste-mit-rundkopf-sockel) | IC-Sockel für den 74AHCT125: 2 × 7 Pins abtrennen | 0,89 € |
+| 1 | [Dupont-Set, 650 Teile](https://www.roboter-bausatz.de/p/dupont-buchsen-stecker-crimp-kontakte-650-teile-set) | Modulseite: 27 Buchsenkontakte nötig, Gehäuse mit 2, 3, 4 und 6 Polen | 6,55 € |
+| 1 | [Jumper-Kabel Buchse auf Buchse, 40 × 10 cm](https://www.roboter-bausatz.de/p/40-pin-jumper-kabel-buchse-buchse-10-cm) | nur für den Tischtest | 1,88 € |
+| 1 | [Litze 22 AWG rot, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-rot) | 5 V: Akku, Schalter und Mainboard, Motoren | 3,45 € |
+| 1 | [Litze 22 AWG schwarz, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-schwarz) | GND | 3,45 € |
+| 1 | [Litze 26 AWG gelb, 10 m](https://www.roboter-bausatz.de/p/26awg-silikonkabel-10m-rolle-gelb) | Signale auf den Platinen und Kabel zu den Modulen | 2,59 € |
+| 1 | [Litze 26 AWG grün, 10 m](https://www.roboter-bausatz.de/p/26awg-silikonkabel-10m-rolle-gruen) | Signale | 2,59 € |
+| 1 | [Litze 26 AWG blau, 10 m](https://www.roboter-bausatz.de/p/26awg-silikonkabel-10m-rolle-blau) | Signale | 2,59 € |
+| 1 | [Litze 26 AWG weiß, 10 m](https://www.roboter-bausatz.de/p/26awg-silikonkabel-10m-rolle-weiss) | Signale | 2,59 € |
+| 1 | [20 Elkos, 470 µF / 63 V](https://www.roboter-bausatz.de/p/20x-elko-elektrolytkondensator-63v-470uf-13x21mm-radial) | 2 Stück parallel statt 1000 µF | 4,24 € |
+| 1 | [Widerstand 330 Ω](https://www.roboter-bausatz.de/p/metallschicht-widerstand-1-1-4w-330o) | LED-Signal | 0,19 € |
+| 1 | [Widerstand 1 kΩ](https://www.roboter-bausatz.de/p/metallschicht-widerstand-1-1-4w-1k) | Spannungsteiler für ECHO | 0,19 € |
+| 1 | [Widerstand 2 kΩ](https://www.roboter-bausatz.de/p/metallschicht-widerstand-1-1-4w-2k) | Spannungsteiler für ECHO | 0,19 € |
 
-- **Flachbandkabel:** erst auf Länge schneiden (Kopf höchstens 15 cm), dann die Pfostenbuchsen im Schraubstock gleichmäßig aufpressen. Die rote Kante kommt an Ader 1.
+### JST-XH-Teile
+
+Für die Platinen (Stiftleisten) und die Kabel (Buchsengehäuse), mit etwas Reserve:
+
+| Pole | Stiftleisten | Gehäuse | Wofür |
+|---|---|---|---|
+| 2 | 3 | 3 | Motoren |
+| 3 | 3 | 3 | TTP223B, LED-Stick |
+| 4 | 5 | 5 | Akku, HC-SR04, OLED, Knöpfe |
+| 8 | 3 | 3 | 2 Displays |
+
+Dazu 60 Crimpkontakte, 42 davon sind nötig. Viele Sortimente enden bei 5 Polen. Dann nimm pro Display einen 5- und einen 3-poligen Stecker und beschrifte sie, denn 3-polig sind auch TTP223B und LED-Stick.
+
+### Nicht bei Roboter-Bausatz
+
+Beide Teile gibt es z. B. bei Reichelt. Der Tischtest geht auch ohne sie:
+
+- **Schottky-Diode:** Ohne sie versorgt USB auch Servo und Motoren. Verbinde die 5-V-Schiene dann direkt mit dem ESP32 und **zieh den ESP32 zum Flashen aus der Buchsenleiste.** Nie USB und Akku gleichzeitig anschließen.
+- **74AHCT125:** Ohne ihn geht GPIO 8 über 330 Ω direkt an den LED-Stick. Das klappt oft, liegt aber außerhalb der Spezifikation. Für den fertigen Roboter einbauen.
+
+### Hinweise
+
+- **Flachbandkabel:** erst auf Länge schneiden (Kopf höchstens 15 cm), dann die Pfostenbuchsen im Schraubstock gleichmäßig aufpressen. Die markierte Kante kommt an Ader 1.
+- **Stiftleisten statt Wannenstecker:** Löte je zwei Reihen direkt nebeneinander, 2 × 8 für den Kopf und 2 × 5 für den Rücken. **Sie haben keinen Verpolschutz:** Falsch herum gesteckt liegen 5 V an einem Pin des ESP32, das kann ihn zerstören. Darum bekommt jede einen gedruckten Kragen mit Aussparung für die Nase der Buchse (noch zu konstruieren). Bis dahin Ader 1 an Kabel und Platine markieren.
 - **Buchsenleisten:** Beim Schneiden geht ein Kontakt verloren, also durch den 23. schneiden.
 - **Der Akku ist absichtlich 4-polig:** Zwei Adern teilen sich den Strom, und der Stecker passt nicht in einen Motoranschluss.
 - **Crimpzange:** Sie muss offene Kontakte mit 0,08–0,5 mm² crimpen können, z. B. SN-28B oder SN-01BM. Zangen für Aderendhülsen oder Kabelschuhe passen nicht.
 - **Jedes Kabel** vor dem ersten Einschalten mit dem Multimeter durchmessen, zuerst das zum Akku.
-- **Displays:** Zähl vorher die Pins. Bei 7 Pins (ohne BL) nimm am Modul das [7-polige Dupont-Gehäuse](https://www.berrybase.de/dupont-gehaeuse-1x7-pin). An der Platine bleibt der 8-polige Stecker, der BL-Pin bleibt dort frei.
+- **Displays:** Das Dupont-Set hat kein 8-poliges Gehäuse. Nimm am Modul ein 6- und ein 2-poliges nebeneinander. Zähl vorher die Pins: Bei 7 Pins (ohne BL) nimm 6 + 1, der BL-Pin an der Platine bleibt frei.
 
 ## Zuerst messen
 

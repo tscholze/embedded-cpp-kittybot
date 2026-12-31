@@ -16,7 +16,7 @@ Nothing valuable is wired in for good. The three perfboards hold only sockets, p
 | Part | Connection | To remove it |
 |---|---|---|
 | ESP32, DRV8833 | in female headers on the main board | pull out |
-| 74AHCT125 | in a 14-pin IC socket | pull out |
+| 74AHCT125 | in a 14-pin IC socket (2 × 7 round sockets) | pull out |
 | Head board, back board | ribbon cable, plugged at both ends | unplug |
 | Displays, HC-SR04, TTP223B, OLED | own cable: JST-XH at the board, Dupont socket at the module | unplug |
 | SG90 | its own plug, uncut, on a 3-pin header | unplug |
@@ -48,7 +48,7 @@ Simple jumper wires are enough for the bench test.
 |---|---|---|
 | Battery shield **5V** pin | **main switch** (≥ 3 A) → 5 V rail | not USB-A. Plug on the main board: JST-XH with 4 pins, 2 for 5 V and 2 for GND |
 | Battery shield **GND** pin | GND of the main board | |
-| 5 V rail | 1000 µF to GND | cushions the motors starting. Mind the polarity |
+| 5 V rail | 1000 µF (or 2 × 470 µF in parallel) to GND | cushions the motors starting. Mind the polarity |
 | 5 V rail | DRV8833 **VM**, SG90, 74AHCT125, head and back cable | |
 | 5 V rail | **Schottky diode** (≥ 1 A, e.g. 1N5819) → ESP32 **5V** pin | stops USB from feeding the servo and motors. The ring marks the ESP32 side |
 | ESP32 **3V3** pin | displays, OLED, TTP223B | about 150 mA in total |
@@ -113,7 +113,7 @@ The LED signal first goes through the 74AHCT125 on the main board: GPIO 8 → 1A
 
 ## Notes
 
-- **Ribbon cables** only fit one way round if both ends use keyed box headers and the red edge is always wire 1. Check with a multimeter before plugging in: wire 1 is 5 V, wire 3 is 3.3 V.
+- **Ribbon cables** plug onto plain pin headers that are **not keyed**. Only the printed collar (still to be designed) or a box header makes them fit one way round. The wrong way round puts 5 V on a pin of the ESP32. Mark wire 1 on the cable and the board. Check with a multimeter before plugging in: wire 1 is 5 V, wire 3 is 3.3 V.
 - **Head cable as short as possible,** at most 15 cm. If the eyes show stripes, lower `EYE_SPI_HZ` to 27 MHz.
 - **DRV8833:** 1.5 A continuous and 2 A peak per motor. The version in the "PW" package only takes 0.5 A continuously. The TT motors draw about 0.15 A idling and 1.1–1.5 A when blocked.
-- **USB and battery at the same time** is what the diode is for. Even so, lift the wheels off the table while uploading.
+- **USB and battery at the same time** is only allowed with the diode. Without it, [pull the ESP32 out for flashing](README.md#not-at-roboter-bausatz). Either way, lift the wheels off the table while uploading.

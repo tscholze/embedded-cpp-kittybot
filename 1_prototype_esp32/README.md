@@ -64,48 +64,66 @@ Details: [wiring.md](wiring.md).
 Check what you already have:
 
 - [ ] Perfboard 7 × 9 cm, plus 2 small ones (5 × 7 and 4 × 6 cm), e.g. this [set of 7](https://www.roboter-bausatz.de/p/7x-doppelseitige-lochrasterplatinen)
-- [ ] Cables and connectors: see the table below
-- [ ] 74AHCT125, Schottky diode ≥ 1 A, 1000 µF / 10 V
-- [ ] Resistors: 330 Ω, 1 kΩ, 2 kΩ (optional 2 × 100 kΩ)
+- [ ] JST-XH parts: see below
+- [ ] Connectors, cables and small parts: see the table below
+- [ ] 74AHCT125 and Schottky diode ≥ 1 A (e.g. 1N5819): [from another shop](#not-at-roboter-bausatz)
 - [ ] Rocker switch ≥ 3 A, 3 push buttons
 
-### Cables and connectors
+### Connectors, cables and small parts
 
-Prices per piece without shipping, checked on 2026-12-26 and 2026-12-28. Quantities include a few spares.
+All from Roboter-Bausatz, €38.64 in total. Prices per piece without shipping, checked on 2026-12-31.
 
-| Qty | Part | For | Shop | Price |
-|---|---|---|---|---|
-| 1 | [Ribbon cable set, 16 pins](https://www.reichelt.com/de/en/shop/product/awg28_set_1m_cable_plugs_16-pol-208108) | head cable: 1 m cable, 2 box headers, 2 ribbon connectors | Reichelt | €7.10 |
-| 1 | [Ribbon cable set, 10 pins](https://www.reichelt.com/de/en/shop/product/awg28_set_1m_cable_plugs_10-pol-208106) | back cable: same contents | Reichelt | €6.25 |
-| 3 | [JST-XH header, 2 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x2-pin_xh-185073) | on the boards: motors | Reichelt | €0.17 |
-| 3 | [JST-XH header, 3 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x3-pin_xh-185074) | on the boards: TTP223B, LED stick | Reichelt | €0.21 |
-| 5 | [JST-XH header, 4 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x4-pin_xh-185075) | on the boards: battery, HC-SR04, OLED, buttons | Reichelt | €0.20 |
-| 3 | [JST-XH header, 8 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x8-pin_xh-185078) | on the boards: 2 displays | Reichelt | €0.35 |
-| 3 | [JST-XH housing, 2 pins](https://www.reichelt.com/de/en/shop/product/jst_socket_housing_1x2-pin_xh-185085) | counterpart on the cable | Reichelt | €0.05 |
-| 3 | [JST-XH housing, 3 pins](https://www.reichelt.com/de/en/shop/product/jst_socket_housing_1x3-pin_xh-185086) | counterpart on the cable | Reichelt | €0.09 |
-| 5 | [JST-XH housing, 4 pins](https://www.reichelt.com/de/en/shop/product/jst_socket_housing_1x4-pin_xh-185087) | counterpart on the cable | Reichelt | €0.07 |
-| 3 | [JST-XH housing, 8 pins](https://www.reichelt.com/de/en/shop/product/jst_socket_housing_1x8-pin_xh-185090) | counterpart on the cable | Reichelt | €0.10 |
-| 60 | [JST-XH crimp contact, AWG 28–22](https://www.reichelt.com/de/en/shop/product/jst_-_crimp_contact_socket_-_xh-405981) | 42 needed, the rest to practise | Reichelt | €0.04 |
-| 1 | [Dupont crimp contact, female, pack of 100](https://www.berrybase.de/en/dupont-crimp-contact-for-cable-awg-22-28-female) | module end, 27 needed | BerryBase | €3.90 |
-| 3 | [Dupont housing, 8 pins](https://www.berrybase.de/en/dupont-housing-1x8-pin) | module end: displays | BerryBase | €0.16 |
-| 3 | [Dupont housing, 4 pins](https://www.berrybase.de/en/dupont-housing-1x4-pin) | module end: HC-SR04, OLED | BerryBase | €0.05 |
-| 2 | [Dupont housing, 3 pins](https://www.berrybase.de/en/dupont-housing-1x3-pin) | module end: TTP223B | BerryBase | €0.04 |
-| 1 | [Jumper wires, female to female, 40 × 10 cm](https://www.berrybase.de/en/40pin-jumper-dupont-cable-female-female-separable-019234a38fbc73d195bb2fec42ba2c3f) | only for the bench test | BerryBase | €1.60 |
-| 1 | [Pin header, 40 pins](https://www.berrybase.de/en/male-connector-1x-40-pin-rm-2.54-straight) | break off 3 pins: SG90 | BerryBase | €0.60 |
-| 1 | [IC socket, 14 pins](https://www.berrybase.de/en/ic-socket-14-pin-rm-2.54mm-tht) | 74AHCT125 | BerryBase | €0.96 |
-| 3 | [Female header, 40 pins](https://www.roboter-bausatz.de/p/40-pin-2.54-mm-buchsenleiste-einreihig) | cut to 2 × 22 for the ESP32 and to size for the DRV8833 | Roboter-Bausatz | €0.65 |
-| 1 | [Wire 22 AWG red, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-rot) | 5 V: battery, switch and main board, motors | Roboter-Bausatz | €3.45 |
-| 1 | [Wire 22 AWG black, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-schwarz) | GND | Roboter-Bausatz | €3.45 |
-| 1 | [Wire 0.14 mm², 10 colours, 10 m each](https://www.reichelt.com/de/en/shop/product/insulated_stranded_copper_wire_10_m_10x_0_14_mm_multicolored-410615) | signals on the boards and cables to the modules | Reichelt | €11.50 |
-| 1 | [Optional: 10 ribbon connectors, 16 pins](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-16-polig-2x8p-2.54mm) | spares in case one breaks while pressing | Roboter-Bausatz | €1.09 |
-| 1 | [Optional: 10 ribbon connectors, 10 pins](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-10-polig-2x5p-2.54mm) | spares | Roboter-Bausatz | €1.47 |
+| Qty | Part | For | Price |
+|---|---|---|---|
+| 1 | [Ribbon cable, 16 wires, 1 m](https://www.roboter-bausatz.de/p/1-meter-flachbandkabel-16-polig-1-27mm-grau) | head cable | €1.21 |
+| 1 | [Ribbon cable, 10 wires, 1 m](https://www.roboter-bausatz.de/p/1-meter-flachbandkabel-10-polig-1-27mm-grau) | back cable | €0.85 |
+| 1 | [10 ribbon connectors, 16 pins](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-16-polig-2x8p-2.54mm) | head cable, 2 needed | €1.09 |
+| 1 | [10 ribbon connectors, 10 pins](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-10-polig-2x5p-2.54mm) | back cable, 2 needed | €1.25 |
+| 2 | [Pin header, 40 pins](https://www.roboter-bausatz.de/p/40-pin-2-54-mm-stiftleiste-einreihig) | counterpart of the ribbon cables: 4 × 8 and 4 × 5 pins. Plus 3 pins for the SG90 | €0.45 |
+| 3 | [Female header, 40 pins](https://www.roboter-bausatz.de/p/40-pin-2.54-mm-buchsenleiste-einreihig) | cut to 2 × 22 for the ESP32 and to size for the DRV8833 | €0.65 |
+| 1 | [Header with round sockets, 40 pins](https://www.roboter-bausatz.de/p/40-pin-2-54-mm-stiftleiste-mit-rundkopf-sockel) | IC socket for the 74AHCT125: break off 2 × 7 pins | €0.89 |
+| 1 | [Dupont set, 650 parts](https://www.roboter-bausatz.de/p/dupont-buchsen-stecker-crimp-kontakte-650-teile-set) | module end: 27 female contacts needed, housings with 2, 3, 4 and 6 pins | €6.55 |
+| 1 | [Jumper wires, female to female, 40 × 10 cm](https://www.roboter-bausatz.de/p/40-pin-jumper-kabel-buchse-buchse-10-cm) | only for the bench test | €1.88 |
+| 1 | [Wire 22 AWG red, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-rot) | 5 V: battery, switch and main board, motors | €3.45 |
+| 1 | [Wire 22 AWG black, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-schwarz) | GND | €3.45 |
+| 1 | [Wire 26 AWG yellow, 10 m](https://www.roboter-bausatz.de/p/26awg-silikonkabel-10m-rolle-gelb) | signals on the boards and cables to the modules | €2.59 |
+| 1 | [Wire 26 AWG green, 10 m](https://www.roboter-bausatz.de/p/26awg-silikonkabel-10m-rolle-gruen) | signals | €2.59 |
+| 1 | [Wire 26 AWG blue, 10 m](https://www.roboter-bausatz.de/p/26awg-silikonkabel-10m-rolle-blau) | signals | €2.59 |
+| 1 | [Wire 26 AWG white, 10 m](https://www.roboter-bausatz.de/p/26awg-silikonkabel-10m-rolle-weiss) | signals | €2.59 |
+| 1 | [20 electrolytic capacitors, 470 µF / 63 V](https://www.roboter-bausatz.de/p/20x-elko-elektrolytkondensator-63v-470uf-13x21mm-radial) | 2 in parallel instead of 1000 µF | €4.24 |
+| 1 | [Resistor 330 Ω](https://www.roboter-bausatz.de/p/metallschicht-widerstand-1-1-4w-330o) | LED signal | €0.19 |
+| 1 | [Resistor 1 kΩ](https://www.roboter-bausatz.de/p/metallschicht-widerstand-1-1-4w-1k) | voltage divider for ECHO | €0.19 |
+| 1 | [Resistor 2 kΩ](https://www.roboter-bausatz.de/p/metallschicht-widerstand-1-1-4w-2k) | voltage divider for ECHO | €0.19 |
 
-- **Ribbon cable:** cut it to length first (head at most 15 cm), then press the connectors on evenly in a vice. The red edge goes to wire 1.
+### JST-XH parts
+
+For the boards (headers) and the cables (housings), including a few spares:
+
+| Pins | Headers | Housings | For |
+|---|---|---|---|
+| 2 | 3 | 3 | motors |
+| 3 | 3 | 3 | TTP223B, LED stick |
+| 4 | 5 | 5 | battery, HC-SR04, OLED, buttons |
+| 8 | 3 | 3 | 2 displays |
+
+Plus 60 crimp contacts, 42 of them are needed. Many assortments stop at 5 pins. In that case, use one 5-pin and one 3-pin plug per display and label them, because the TTP223B and the LED stick have 3 pins too.
+
+### Not at Roboter-Bausatz
+
+Reichelt, for example, has both parts. The bench test works without them:
+
+- **Schottky diode:** without it, USB also feeds the servo and motors. Connect the 5 V rail straight to the ESP32 and **pull the ESP32 out of its sockets for flashing.** Never connect USB and battery at the same time.
+- **74AHCT125:** without it, GPIO 8 goes through 330 Ω straight to the LED stick. That often works but is outside the specification. Fit it in the finished robot.
+
+### Notes
+
+- **Ribbon cable:** cut it to length first (head at most 15 cm), then press the connectors on evenly in a vice. The marked edge goes to wire 1.
+- **Pin headers instead of box headers:** solder two rows right next to each other, 2 × 8 for the head and 2 × 5 for the back. **They are not keyed:** plugged in the wrong way round, 5 V reaches a pin of the ESP32 and can destroy it. That is why each one gets a printed collar with a slot for the connector's key (still to be designed). Until then, mark wire 1 on the cable and the board.
 - **Female headers:** cutting destroys one contact, so cut through the 23rd.
 - **The battery has 4 pins on purpose:** two wires share the current, and the plug does not fit a motor header.
 - **Crimping tool:** it must crimp open contacts of 0.08–0.5 mm², e.g. SN-28B or SN-01BM. Tools for ferrules or cable lugs do not fit.
 - **Check every cable** with a multimeter before switching on for the first time, the battery cable first.
-- **Displays:** count the pins first. With 7 pins (no BL), use the [7-pin Dupont housing](https://www.berrybase.de/en/dupont-housing-1x7-pin) at the module. The board keeps its 8-pin plug, with the BL pin left empty.
+- **Displays:** the Dupont set has no 8-pin housing. Use a 6-pin and a 2-pin one side by side at the module. Count the pins first: with 7 pins (no BL), use 6 + 1 and leave the BL pin on the board empty.
 
 ## Measure first
 

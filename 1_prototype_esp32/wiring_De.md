@@ -16,7 +16,7 @@ Nichts Wertvolles ist fest verdrahtet. Auf den drei Lochrasterplatinen sitzen nu
 | Teil | Verbindung | Ausbauen |
 |---|---|---|
 | ESP32, DRV8833 | in Buchsenleisten auf dem Mainboard | herausziehen |
-| 74AHCT125 | in einem 14-poligen IC-Sockel | herausziehen |
+| 74AHCT125 | in einem 14-poligen IC-Sockel (2 × 7 Rundkopf-Sockel) | herausziehen |
 | Kopfplatine, Rückenplatine | Flachbandkabel, an beiden Enden gesteckt | abziehen |
 | Displays, HC-SR04, TTP223B, OLED | eigenes Kabel: JST-XH an der Platine, Dupont-Buchse am Modul | abziehen |
 | SG90 | eigener Stecker, nicht abgeschnitten, auf einer 3-poligen Stiftleiste | abziehen |
@@ -48,7 +48,7 @@ Für den Tischtest reichen einfache Jumper-Kabel.
 |---|---|---|
 | Akku-Shield **5V**-Stift | **Hauptschalter** (≥ 3 A) → 5-V-Schiene | nicht USB-A. Stecker am Mainboard: JST-XH 4-polig, 2 Pins für 5 V und 2 für GND |
 | Akku-Shield **GND**-Stift | GND des Mainboards | |
-| 5-V-Schiene | 1000 µF gegen GND | puffert das Anfahren der Motoren. Auf die Polung achten |
+| 5-V-Schiene | 1000 µF (oder 2 × 470 µF parallel) gegen GND | puffert das Anfahren der Motoren. Auf die Polung achten |
 | 5-V-Schiene | DRV8833 **VM**, SG90, 74AHCT125, Kopf- und Rückenkabel | |
 | 5-V-Schiene | **Schottky-Diode** (≥ 1 A, z. B. 1N5819) → ESP32 **5V**-Pin | verhindert, dass USB Servo und Motoren mitversorgt. Der Ring zeigt zum ESP32 |
 | ESP32 **3V3**-Pin | Displays, OLED, TTP223B | zusammen etwa 150 mA |
@@ -113,7 +113,7 @@ Das LED-Signal läuft auf dem Mainboard erst durch den 74AHCT125: GPIO 8 → 1A,
 
 ## Hinweise
 
-- **Flachbandkabel** passen nur dann in einer Richtung, wenn beide Enden Wannenstecker mit Nase haben und die rote Kante immer Ader 1 ist. Vor dem Einstecken mit dem Multimeter prüfen: Ader 1 ist 5 V, Ader 3 ist 3,3 V.
+- **Flachbandkabel** stecken auf einfachen Stiftleisten **ohne Verpolschutz**. Erst der gedruckte Kragen (noch zu konstruieren) oder ein Wannenstecker lässt nur eine Richtung zu. Falsch herum liegen 5 V an einem Pin des ESP32. Markier Ader 1 an Kabel und Platine. Vor dem Einstecken mit dem Multimeter prüfen: Ader 1 ist 5 V, Ader 3 ist 3,3 V.
 - **Kopfkabel so kurz wie möglich,** höchstens 15 cm. Zeigen die Augen Streifen, `EYE_SPI_HZ` auf 27 MHz senken.
 - **DRV8833:** 1,5 A Dauer und 2 A Spitze pro Motor. Die Bauform „PW“ schafft nur 0,5 A Dauer. Die TT-Motoren ziehen etwa 0,15 A im Leerlauf und 1,1–1,5 A, wenn sie blockieren.
-- **USB und Akku gleichzeitig** ist dank der Diode vorgesehen. Heb die Räder beim Aufspielen trotzdem vom Tisch.
+- **USB und Akku gleichzeitig** ist nur mit der Diode erlaubt. Ohne sie [den ESP32 zum Flashen herausziehen](README_De.md#nicht-bei-roboter-bausatz). Heb die Räder beim Aufspielen in jedem Fall vom Tisch.
